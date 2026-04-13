@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Archaeology</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap');
+    :root{--primary:#9a4d00;--accent:#ff9f1c;--bg:#fff6ea;--text:#1f2937;--card:#ffffff;--muted:#6b7280;}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;font-family:'Inter',Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(180deg,#fff6ea 0%,#f7ead7 100%);line-height:1.6;overflow-x:hidden;scroll-behavior:smooth}
+    .container{width:min(1180px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:1000;background:rgba(255,248,239,.28);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,159,28,.14);box-shadow:0 8px 30px rgba(15,23,42,.05);transition:.3s ease}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{font-size:1.2rem;font-weight:800;color:var(--primary);letter-spacing:.5px}
+    .nav a{text-decoration:none;color:#9a4d00;margin-left:18px;font-weight:600;position:relative;padding-bottom:4px}
+    .nav a:after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:.3s}
+    .nav a:hover:after{width:100%}
+    .nav a:hover{color:var(--accent)}
+    .hero{position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,rgba(154,77,0,.86),rgba(255,159,28,.30)),url('https://images.unsplash.com/photo-1524492514790-4c051dc9e7f7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;color:#fff}
+    .hero:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(255,255,255,.12),transparent 35%),radial-gradient(circle at bottom right,rgba(255,255,255,.09),transparent 32%)}
+    .slides{position:absolute;inset:0}
+    .slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 8s ease;background-size:cover;background-position:center;filter:saturate(1.08) contrast(1.03)}
+    .slide.active{opacity:1;transform:scale(1)}
+    .hero-content{position:relative;text-align:center;padding:40px 0;max-width:900px;animation:fadeUp 1s ease both}
+    .hero h1{font-size:clamp(2.2rem,5vw,4.8rem);margin:0 0 14px}
+    .hero p{font-size:clamp(1rem,1.6vw,1.2rem);max-width:720px;margin:0 auto 24px;color:#f3f4f6}
+    .btn{display:inline-block;background:linear-gradient(135deg,#ffcf66,#ff9f1c);color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 12px 24px rgba(255,159,28,.28);transition:.3s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(255,159,28,.36)}
+    section{padding:84px 0;position:relative}
+    .section-title{font-size:clamp(1.7rem,3vw,2.6rem);margin:0 0 12px;color:var(--primary);position:relative;display:inline-block}
+    .section-title:after{content:'';position:absolute;left:0;bottom:-8px;width:70px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent),transparent)}
+    .section-lead{margin:0 0 28px;color:var(--muted);max-width:760px}
+    .project{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-top:26px}
+    .project.reverse{grid-template-columns:.9fr 1.1fr}
+    .project.reverse .media{order:1}.project.reverse .copy{order:2}
+    .copy,.team-card,.project-card,.blog-card{background:rgba(255,255,255,.82);border-radius:22px;box-shadow:0 18px 40px rgba(15,23,42,.08);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(10px)}
+    .copy{padding:34px;transition:transform .6s ease,opacity .6s ease;scroll-margin-top:100px}
+    .copy h3{margin-top:0;color:var(--primary);font-size:1.6rem}
+    .copy p{color:#4b5563}
+    .media{border-radius:22px;overflow:hidden;min-height:360px;box-shadow:0 18px 40px rgba(15,23,42,.08);position:relative;scroll-margin-top:100px}
+    .media:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.08));pointer-events:none}
+    .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+    .media:hover img{transform:scale(1.05)}
+    .stats{padding:28px 0 0}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;transform:translateY(-24px);position:relative;z-index:2}
+    .stat{padding:24px;text-align:center;scroll-margin-top:100px}
+    .counter{font-size:2.2rem;font-weight:800;color:var(--primary)}
+    .team-grid,.blog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
+    .team-card,.blog-card{padding:18px;text-align:center;transition:transform .35s ease,box-shadow .35s ease;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,248,239,.92));scroll-margin-top:100px}
+    .team-card:hover,.blog-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(15,23,42,.12)}
+    .team-card img,.blog-card img{width:100%;height:240px;object-fit:cover;border-radius:16px;transition:transform .5s ease}
+    .team-card:hover img,.blog-card:hover img{transform:scale(1.03)}
+    .team-card h4,.blog-card h4{margin:14px 0 4px;color:var(--primary)}
+    .team-card p,.blog-card p{margin:0;color:var(--muted)}
+    .blog-card{text-align:left;padding:16px}
+    .blog-card .meta{font-size:.88rem;color:var(--accent);font-weight:700;margin-top:8px}
+    .future-wrap{position:relative;display:grid;grid-template-columns:1fr 140px 1fr;grid-auto-rows:minmax(130px,auto);gap:10px 20px;align-items:start;margin-top:30px}
+    .future-line{position:relative;grid-column:2;grid-row:1 / span 4;justify-self:center;width:4px;min-height:100%;border-radius:999px;background:linear-gradient(180deg,#f7c66b,#ff9f1c,#c97d12);box-shadow:0 0 0 8px rgba(255,159,28,.08)}
+    .future-item{display:flex;min-height:130px;align-items:flex-start}
+    .future-item.left{grid-column:1;justify-content:flex-end;padding-right:18px}
+    .future-item.right{grid-column:3;justify-content:flex-start;padding-left:18px}
+    .future-card{max-width:86%;background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.82);backdrop-filter:blur(10px);border-radius:18px;padding:20px 22px;box-shadow:0 14px 28px rgba(15,23,42,.08);transition:.35s ease;position:relative}
+    .future-card:hover{transform:translateY(-4px);box-shadow:0 20px 36px rgba(15,23,42,.12)}
+    .future-date{display:inline-block;font-size:.82rem;font-weight:800;letter-spacing:.4px;color:#fff;background:linear-gradient(135deg,#ff9f1c,#d97800);padding:6px 12px;border-radius:999px;margin-bottom:10px}
+    .future-card h4{margin:4px 0 8px;color:var(--primary)}
+    .future-card p{margin:0;color:var(--muted)}
+    .future-item.top{align-self:start}
+    .future-item.lower{align-self:start;margin-top:34px}
+    footer{padding:26px 0;text-align:center;color:var(--muted);border-top:1px solid #e5e7eb;background:#fff}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media (max-width:900px){
+      .project,.project.reverse{grid-template-columns:1fr}
+      .project.reverse .media,.project.reverse .copy{order:unset}
+      .team-grid,.blog-grid{grid-template-columns:repeat(2,1fr)}
+      .nav{flex-wrap:wrap;gap:12px}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .future-wrap{grid-template-columns:1fr;gap:16px}
+      .future-line{display:none}
+      .future-item.left,.future-item.right{grid-column:auto;justify-content:stretch;padding:0;transform:none}
+      .future-card{max-width:100%}
+    }
+    @media (max-width:600px){
+      .nav a{margin-left:0;margin-right:14px}
+      .team-grid,.blog-grid{grid-template-columns:1fr}
+      .copy{padding:24px}
+      .media{min-height:260px}
+      .stats-grid{grid-template-columns:1fr}
+    }
+  </style>
+
+<style>
+<style>
+ 
+
+  .timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px 0;
+  }
+
+  /* Center line */
+  .timeline::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: #e5e7eb;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .containers {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+  }
+
+  .left {
+    left: 0;
+  }
+
+  .right {
+    left: 50%;
+  }
+
+  /* ===== Clean Professional Card ===== */
+  .content {
+    background: #ffffff;
+    padding: 20px 22px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    transition: all 0.25s ease;
+  }
+
+  .content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.6;
+  }
+
+  /* ===== Proper Circle Alignment ===== */
+  .containers::before {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #2563eb; /* professional blue */
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  .left::before {
+    right: -9px;
+  }
+
+  .right::before {
+    left: -9px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .timeline::after {
+      left: 20px;
+      transform: none;
+    }
+
+    .containers {
+      width: 100%;
+      padding-left: 50px;
+      padding-right: 20px;
+    }
+
+    .right {
+      left: 0;
+    }
+
+    .left::before,
+    .right::before {
+      left: 12px;
+      right: auto;
+    }
+  }
+
+</style>
+</style>
+<style>
+  .title {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  color: #FF9933; /* saffron */
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+
+  /* white outline */
+  text-shadow: 
+    -2px -2px 0 white,
+     2px -2px 0 white,
+    -2px  2px 0 white,
+     2px  2px 0 white;
+
+  letter-spacing: 2px;
+}
+</style>
+
+
+
+</head>
+<body>
+  <header >
+    <div class="container nav">
+      <div class="brand" style="display: flex;align-items: center;gap: 15px;">
+        <img class="" src="logo.png" height="65px" width="65px">
+        <h1 class="title">आर्यावर्त अनुसंधान संस्थान</h1></div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#team">Team</a>
+        <a href="#blog">Blog</a>
+        <a href="#future">Future</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="slides">
+      <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80')"></div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1526220655668-4c7b3fbd8d1a?auto=format&fit=crop&w=1600&q=80')"></div>
+    </div>
+    <div class="hero-content container">
+      <h1>Preserving India’s Archaeological Heritage</h1>
+      <p>Discover ancient sites, ongoing research, and the experts shaping the future of archaeological exploration across India.</p>
+      <a class="btn" href="#projects">Explore Projects</a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="copy stat reveal">
+        <div class=""><h3>About Us</h3></div>
+        <p style="text-align: justify;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis posuere orci ornare, convallis ligula quis, feugiat dui. Aliquam sagittis commodo sodales. Quisque tincidunt turpis mollis est rhoncus facilisis. Sed sit amet commodo tortor, euismod porttitor dui. Ut arcu mauris, vehicula ac maximus id, placerat iaculis nulla. Morbi elementum vitae nisl eget accumsan. Praesent eleifend, ipsum id vehicula molestie, nunc risus consectetur tortor, ac tristique sem diam non sapien. Donec at ullamcorper nibh. Proin congue, mi ut tincidunt condimentum, diam odio elementum ipsum, quis maximus ligula justo ac mi. Praesent ante libero, luctus ut felis ut, convallis pulvinar felis. Vivamus ornare odio urna, a posuere ipsum pulvinar non.</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Current Projects</h2>
+      <p class="section-lead">Active fieldwork, restoration, and documentation efforts focused on protecting and studying historical treasures.</p>
+      <div class="project reveal">
+        <div class="copy">
+          <h3>Excavation at Ancient River Valley Site</h3>
+          <p>This project explores a recently identified settlement zone believed to have supported early trade, craft, and agricultural activity. Our team is mapping structural remains, cataloging artifacts, and documenting stratigraphy for long-term preservation.</p>
+          <p>Findings so far include pottery fragments, stone tools, and evidence of planned habitation patterns that may help reconstruct everyday life in the region.</p>
+        </div>
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=80" alt="Current archaeology project" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;">
+    <div class="container">
+      <h2 class="section-title">Upcoming Projects</h2>
+      <p class="section-lead">Planned surveys and new investigations that will expand our understanding of India’s archaeological landscape.</p>
+      <div class="project reverse reveal">
+        <div class="copy">
+          <h3>Heritage Survey of Temple Corridor</h3>
+          <p>Preparations are underway for a comprehensive survey of a historic temple corridor, combining drone imaging, architectural analysis, and community documentation. The project aims to identify conservation priorities and create a digital record of heritage features.</p>
+          <p>Upcoming work will also include public engagement sessions to share findings and support responsible heritage awareness in the surrounding community.</p>
+        </div>
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=1200&q=80" alt="Upcoming archaeology project" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <section id="future">
+    <div class="container">
+      <h2 class="section-title">Future Projects</h2>
+      <p class="section-lead">A timeline of upcoming archaeological initiatives planned for the near future.</p>
+      
+    <div class="timeline">
+      <div class="containers left">
+        <div class="content">
+          <h2>2019 - Foundation</h2>
+          <p>Started learning web development fundamentals including HTML, CSS, and basic programming concepts.</p>
+        </div>
+      </div>
+
+      <div class="containers right">
+        <div class="content">
+          <h2>2020 - Skill Growth</h2>
+          <p>Built multiple responsive websites and improved understanding of UI/UX principles.</p>
+        </div>
+      </div>
+
+      <div class="containers left">
+        <div class="content">
+          <h2>2021 - JavaScript Era</h2>
+          <p>Learned JavaScript deeply and created interactive web applications with dynamic features.</p>
+        </div>
+      </div>
+
+      <div class="containers right">
+        <div class="content">
+          <h2>2022 - Freelance Work</h2>
+          <p>Worked with clients on real-world projects and improved problem-solving and coding efficiency.</p>
+        </div>
+      </div>
+
+      <div class="containers left">
+        <div class="content">
+          <h2>2023 - Modern Frameworks</h2>
+          <p>Started using React and modern frontend tools to build scalable applications.</p>
+        </div>
+      </div>
+
+      <div class="containers right">
+        <div class="content">
+          <h2>2024 - Professional Growth</h2>
+          <p>Worked in team environments, collaborated on large projects, and improved system design skills.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </section>
+
+  <!-- <section id="future" style="background:linear-gradient(180deg,#fff6ea 0%,#fffaf3 100%);">
+    <div class="container">
+      <h2 class="section-title">Future Projects</h2>
+      <p class="section-lead">A timeline of upcoming archaeological initiatives planned for the near future.</p>
+      <div class="future-wrap reveal">
+        <div class="future-line"></div>
+        <div class="future-item left top">
+          <div class="future-card">
+            <span class="future-date">Q2 2026</span>
+            <h4>Digital Survey of Cave Temples</h4>
+            <p>High-resolution scanning and site mapping to document carvings, pathways, and preservation concerns.</p>
+          </div>
+        </div>
+        <div class="future-item right lower">
+          <div class="future-card">
+            <span class="future-date">Q3 2026</span>
+            <h4>Riverbank Excavation</h4>
+            <p>Planned excavation of a riverside settlement to study trade links, household remains, and local craft traditions.</p>
+          </div>
+        </div>
+        <div class="future-item left top">
+          <div class="future-card">
+            <span class="future-date">Q4 2026</span>
+            <h4>Heritage Conservation Drive</h4>
+            <p>Restoration of selected monuments with community participation, documentation, and protection planning.</p>
+          </div>
+        </div>
+        <div class="future-item right lower">
+          <div class="future-card">
+            <span class="future-date">Q1 2027</span>
+            <h4>Regional Museum Archive</h4>
+            <p>Digitizing artifacts, records, and photographs to create a public archive for researchers and students.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+   <section id="team" style="background:#fff;">
+    <div class="container">
+      <h2 class="section-title">Our Team</h2>
+      <p class="section-lead">Meet the dedicated people behind our research, conservation, and field documentation work.</p>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Team member" />
+          <h4>Dr. Ananya Sharma</h4>
+          <p>Project Director</p>
+        </div>
+        <div class="team-card reveal">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Team member" />
+          <h4>Rahul Mehta</h4>
+          <p>Field Archaeologist</p>
+        </div>
+        <div class="team-card reveal">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80" alt="Team member" />
+          <h4>Dr. Priya Verma</h4>
+          <p>Conservation Specialist</p>
+        </div>
+        <div class="team-card reveal">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" alt="Team member" />
+          <h4>Arjun Singh</h4>
+          <p>Research Analyst</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <section class="stats" style="margin-top: 10px;">
+    <div class="container stats-grid">
+      <div class="copy stat reveal">
+        <div class="counter" data-target="120">0</div>
+        <p style="margin:6px 0 0;color:var(--muted)">Sites Studied</p>
+      </div>
+      <div class="copy stat reveal">
+        <div class="counter" data-target="48">0</div>
+        <p style="margin:6px 0 0;color:var(--muted)">Projects Completed</p>
+      </div>
+      <div class="copy stat reveal">
+        <div class="counter" data-target="26">0</div>
+        <p style="margin:6px 0 0;color:var(--muted)">Experts</p>
+      </div>
+      <div class="copy stat reveal">
+        <div class="counter" data-target="12">0</div>
+        <p style="margin:6px 0 0;color:var(--muted)">Years Experience</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" style="background:linear-gradient(180deg,#fff6ea 0%,#fffaf3 100%);">
+    <div class="container">
+      <h2 class="section-title">Our Blog</h2>
+      <p class="section-lead">Latest stories, discoveries, and insights from the world of archaeology and heritage conservation.</p>
+      <div class="blog-grid">
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=1200&q=80" alt="Blog image 1" />
+          <h4>Unearthing Hidden History</h4>
+          <p>Explore how field surveys reveal forgotten settlements, trade routes, and cultural layers that shaped regional heritage.</p>
+          <div class="meta">Field Notes • 12 Apr 2026</div>
+        </article>
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1200&q=80" alt="Blog image 2" />
+          <h4>Preserving Monuments for Tomorrow</h4>
+          <p>A closer look at modern conservation techniques used to protect fragile monuments from weathering and damage.</p>
+          <div class="meta">Conservation • 10 Apr 2026</div>
+        </article>
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=80" alt="Blog image 3" />
+          <h4>Reading the Past Through Artifacts</h4>
+          <p>Ceramics, tools, and inscriptions can tell powerful stories about how people lived, worked, and worshipped.</p>
+          <div class="meta">Research • 08 Apr 2026</div>
+        </article>
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1200&q=80" alt="Blog image 4" />
+          <h4>Technology in Archaeology</h4>
+          <p>From drone mapping to 3D documentation, digital tools are transforming how archaeologists study heritage sites.</p>
+          <div class="meta">Innovation • 05 Apr 2026</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">Indian Archaeology © 2026</div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.remove('active');
+      i = (i + 1) % slides.length;
+      slides[i].classList.add('active');
+    }, 3500);
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+          entry.target.style.transition = 'opacity .7s ease, transform .7s ease';
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.15});
+
+    revealEls.forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(22px)';
+      revealObserver.observe(el);
+    });
+
+    const counters = document.querySelectorAll('.counter');
+    const countUp = (el) => {
+      const target = +el.dataset.target;
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const t = setInterval(() => {
+        cur += step;
+        if (cur >= target) {
+          cur = target;
+          clearInterval(t);
+        }
+        el.textContent = cur + '+';
+      }, 24);
+    };
+
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          countUp(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.6});
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      header.style.background = window.scrollY > 20 ? 'rgba(255,248,239,.78)' : 'rgba(255,248,239,.28)';
+      header.style.boxShadow = window.scrollY > 20 ? '0 10px 26px rgba(15,23,42,.08)' : '0 8px 30px rgba(15,23,42,.05)';
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('href');
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    document.documentElement.style.scrollBehavior = 'smooth';
+  </script>
+</body>
+</html>
